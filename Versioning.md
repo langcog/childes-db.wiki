@@ -1,13 +1,13 @@
 ### High level steps
-All of the following steps are executed from the staging server (i.e. Chompsky)
+All of the following actions are executed from the staging server (i.e. Chompsky)
 1. Create new MySQL database
 2. Create new childes-db production instance
-3. Send new MySQL database to childes-db production instance
+3. Send new MySQL database to childes-db production instance and import
 
 ### Detailed Steps
 On staging, run the `deploy` management command. This script will:
 1. drop all tables in the local MySQL childes-db database
-2. create tables from updated schema (i.e. changes to django models)
+2. create tables from the updated schema (i.e. changes to django models)
 3. Run the XML parser on CHILDES XML data and populate the local childes-db database
 4. create a new AWS instance using `boto`
 5. create local childes-db sqldump using gzip
