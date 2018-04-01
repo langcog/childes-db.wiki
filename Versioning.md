@@ -2,7 +2,7 @@
 All of the following steps are executed from the staging server (i.e. Chompsky)
 1. Create new MySQL database
 2. Create new childes-db production instance
-3. Send newly created MySQL database to production instance and S3
+3. Send new MySQL childes-db database to production instance
 
 ### Detailed Steps
 On staging, run the `deploy` management command. This script will:
