@@ -11,9 +11,11 @@ On staging, run the `deploy` management command. This script will:
 3. Run the XML parser on CHILDES XML data and populate the local childes-db database
 4. create a new AWS instance using `boto`
 5. create local childes-db sqldump using gzip
-6. send sqldump to newly created production instance
+6. send sqldump to newly created production instance via scp
 7. start MySQLd on this new instance
-8. Import local sqldump into database in new instance
+8. Import sqldump into production database in new instance
 9. Upload local sqldump to S3
 
-Currently, this script does not attempt to reassign the childes-db EIP to this new instance, nor does it destroy the old one. This must be done manually for now. All users, passwords, AMIs, db specifications and other config are currently stored in a JSON file on the staging server. 
+Currently, this script does not attempt to reassign the childes-db EIP to the new production instance, nor does it destroy the old one. This must be done manually for now. 
+
+All users, passwords, AWS info, db specifications and other config are currently stored in a JSON file on the staging server. 
